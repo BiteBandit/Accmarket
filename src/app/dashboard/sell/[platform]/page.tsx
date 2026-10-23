@@ -406,6 +406,8 @@ export default function PlatformSellPage() {
   const [selectedFormats, setSelectedFormats] = useState<string[]>([]);
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+const [followers, setFollowers] = useState("");
+
 
       // Dynamic credentials state
   const [credentialValues, setCredentialValues] = useState({
@@ -436,7 +438,7 @@ export default function PlatformSellPage() {
      LOAD AUTHENTICATED USER
   ======================================================= */
 
-  useEffect(() => {
+    useEffect(() => {
     let mounted = true;
 
     async function loadUserData() {
@@ -479,6 +481,13 @@ export default function PlatformSellPage() {
         if (!mounted) return;
 
         const dbProfile = profileResult.data;
+        const role = dbProfile?.role?.toLowerCase();
+
+        // 🔒 Security check: Kick out non-sellers
+        if (role !== "seller" && role !== "admin") {
+          router.replace("/dashboard");
+          return;
+        }
 
         setProfile({
           id: user.id,
@@ -520,6 +529,7 @@ export default function PlatformSellPage() {
       mounted = false;
     };
   }, [supabase, router]);
+
 
   /* =======================================================
      CLEAN UP IMAGE PREVIEWS
@@ -700,6 +710,7 @@ export default function PlatformSellPage() {
       !profileLink.trim() ||
       !accountAge.trim() ||
       !accountRegion.trim() ||
+      !followers.trim() || 
       selectedFormats.length === 0 ||
       !description.trim() ||
       !price.trim() ||
@@ -808,7 +819,7 @@ export default function PlatformSellPage() {
      SUBMIT LISTING (SECURE SERVER WORKFLOW)
   ======================================================= */
 
-        const handleFinalPublish = async (event: FormEvent<HTMLFormElement>) => {
+          const handleFinalPublish = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice(null);
 
@@ -834,11 +845,13 @@ export default function PlatformSellPage() {
       formData.append("profile_link", profileLink.trim());
       formData.append("account_age", accountAge.trim());
       formData.append("account_region", accountRegion.trim());
+      formData.append("followers", followers.trim()); 
+      formData.append("verification_code", verificationCode); 
       formData.append("description", description.trim());
       formData.append("price", price);
       formData.append("login_formats", JSON.stringify(selectedFormats));
       
-                  formData.append("credentials", JSON.stringify({
+      formData.append("credentials", JSON.stringify({
         email: selectedFormats.includes("email + password") ? credentialValues.email : null,
         email_password: selectedFormats.includes("email + password") ? credentialValues.email_password : null,
         username: selectedFormats.includes("username + password") ? credentialValues.username : null,
@@ -849,8 +862,6 @@ export default function PlatformSellPage() {
         others: selectedFormats.includes("others") ? credentialValues.others : null,
       }));
 
-
-
       formData.append("preview_image", previewFile);
       formData.append("screenshot", screenshotFile);
 
@@ -859,7 +870,17 @@ export default function PlatformSellPage() {
         body: formData,
       });
 
-            const result = await response.json();
+      // Safely read response text first to handle server crashes/HTML errors gracefully
+      const responseText = await response.text();
+      let result;
+      
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        // If the server crashed and returned HTML or plain text instead of JSON
+        throw new Error(responseText || `Server error (${response.status}): Failed to submit listing.`);
+      }
+
       if (!response.ok) {
         throw new Error(result.error || "Failed to submit listing.");
       }
@@ -1332,6 +1353,23 @@ export default function PlatformSellPage() {
                         required
                       />
                     </Field>
+
+<Field
+  label="Followers / Subscribers count"
+  required
+  hint="Enter the approximate or exact number of followers."
+>
+  <input
+    type="text"
+    maxLength={50}
+    value={followers}
+    onChange={(event) => setFollowers(event.target.value)}
+    placeholder="e.g. 15.4K or 5000"
+    className={inputClass}
+    required
+  />
+</Field>
+
 
                     <Field
                       label="Account region"

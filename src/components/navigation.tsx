@@ -59,6 +59,8 @@ export function DesktopSidebar({
           <span className="flex-1">Sell an Account</span>
         </button>
 
+        <SidebarLink href="/dashboard/listings" icon={<ListingsIcon />} label="My Listings" />
+        <SidebarLink href="/dashboard/orders" icon={<OrdersIcon />} label="My Orders" />
         <SidebarLink href="/dashboard/transactions" icon={<TransactionIcon />} label="Transactions" />
         <SidebarLink href="/dashboard/marketplace" icon={<MarketplaceIcon />} label="Marketplace" />
         <SidebarLink href="/dashboard/chats" icon={<MessageIcon />} label="Messages" />
@@ -239,8 +241,10 @@ export function MobileMenuDrawer({
               <span className="flex-1 text-left">Sell an Account</span>
             </button>
 
+            <MobileLink href="/dashboard/listings" icon={<ListingsIcon />} label="My Listings" close={() => setIsOpen(false)} />
+            <MobileLink href="/dashboard/orders" icon={<OrdersIcon />} label="My Orders" close={() => setIsOpen(false)} />
             <MobileLink href="/dashboard/transactions" icon={<TransactionIcon />} label="Transactions" close={() => setIsOpen(false)} />
-            <MobileLink href="/dashboard/marketplace" icon={<MarketplaceIcon />} label="Marketplace" close={() => setIsOpen(false)} />
+            <MobileLink href="/marketplace" icon={<MarketplaceIcon />} label="Marketplace" close={() => setIsOpen(false)} />
             <MobileLink href="/dashboard/chats" icon={<MessageIcon />} label="Messages" close={() => setIsOpen(false)} />
             <MobileLink
               href="/dashboard/notifications"
@@ -340,7 +344,7 @@ export function BottomNav({ hasUnread }: { hasUnread: boolean }) {
     <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e5e7eb] bg-white/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur lg:hidden">
       <div className="mx-auto grid max-w-[520px] grid-cols-5">
         <BottomNavItem href="/dashboard" icon={<DashboardIcon />} label="Home" />
-        <BottomNavItem href="/dashboard/marketplace" icon={<MarketplaceIcon />} label="Market" />
+        <BottomNavItem href="/marketplace" icon={<MarketplaceIcon />} label="Market" />
         <BottomNavItem href="/dashboard/chats" icon={<MessageIcon />} label="Chats" />
         <BottomNavItem href="/dashboard/notifications" icon={<BellIcon />} label="Alerts" badge={hasUnread} />
         <BottomNavItem href="/dashboard/settings" icon={<SettingsIcon />} label="Settings" />
@@ -414,6 +418,8 @@ function BottomNavItem({ href, icon, label, badge }: { href: string; icon: React
 /* Icons */
 function DashboardIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>); }
 function WalletIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 16.5z" /><path d="M4 8h15" /><path d="M16 13h5" /><circle cx="16" cy="13" r=".7" fill="currentColor" /></svg>); }
+function ListingsIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8v13H3V8" /><path d="M1 3h22v5H1z" /><path d="M10 12h4" /></svg>); }
+function OrdersIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>); }
 function TransactionIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7h13" /><path d="m16 4 4 3-4 3" /><path d="M17 17H4" /><path d="m8 14-4 3 4 3" /></svg>); }
 function MarketplaceIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10v10h16V10" /><path d="M3 10 5 4h14l2 6" /><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /><path d="M9 20v-6h6v6" /></svg>); }
 function MessageIcon() { return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.4 8.4 0 0 1-3-.55L4 20l1.6-4.1A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" /></svg>); }

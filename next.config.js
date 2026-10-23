@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ['10.119.38.154', 'localhost:3000'],
+  allowedDevOrigins: ['10.103.84.15', 'localhost:3000'],
   images: {
     remotePatterns: [
       {
@@ -13,7 +13,7 @@ const nextConfig = {
   },
   experimental: {
     serverActions: {
-      bodySizeLimit: '10mb', // Expands body size limit for app router routes and actions
+      bodySizeLimit: '10mb',
     },
   },
 };

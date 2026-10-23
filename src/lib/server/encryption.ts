@@ -41,3 +41,23 @@ export function encryptCredentials(payload: Record<string, any>): EncryptedPaylo
     payload_schema_version: SCHEMA_VERSION,
   };
 }
+
+export function decryptCredentials(data: {
+  encrypted_payload: string;
+  encryption_nonce: string;
+  encryption_auth_tag: string;
+}): Record<string, any> {
+  const key = getEncryptionKey();
+  const iv = Buffer.from(data.encryption_nonce, "base64");
+  const authTag = Buffer.from(data.encryption_auth_tag, "base64");
+  
+  const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
+  decipher.setAuthTag(authTag);
+
+  const decrypted = Buffer.concat([
+    decipher.update(Buffer.from(data.encrypted_payload, "base64")),
+    decipher.final(),
+  ]);
+
+  return JSON.parse(decrypted.toString("utf8"));
+}

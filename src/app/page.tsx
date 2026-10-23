@@ -174,12 +174,12 @@ const [alertState, setAlertState] = useState<{
 });
 
 
-  const handleSearch = (e: React.FormEvent) => {
+    const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!search.trim()) return;
 
-    window.location.href = `/products?search=${encodeURIComponent(
+    window.location.href = `/marketplace?search=${encodeURIComponent(
       search.trim()
     )}`;
   };

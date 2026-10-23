@@ -197,7 +197,7 @@ export default function SellHubPage() {
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   
-  useEffect(() => {
+    useEffect(() => {
     let mounted = true;
 
     const loadSellerData = async () => {
@@ -209,7 +209,7 @@ export default function SellHubPage() {
         if (!mounted) return;
 
         if (!user) {
-          setLoading(false);
+          window.location.href = "/login";
           return;
         }
 
@@ -244,13 +244,22 @@ export default function SellHubPage() {
 
         if (!mounted) return;
 
-        // Directly use the avatar_url from the profiles table or user metadata without bucket transformation
-        const rawAvatar = profileResult.data?.avatar_url || user.user_metadata?.avatar_url || null;
+        const currentProfile = profileResult.data;
+        const role = currentProfile?.role?.toLowerCase();
 
-        if (profileResult.data) {
+        // 🔒 Security check: Redirect buyers back to the dashboard
+        if (role !== "seller" && role !== "admin") {
+          window.location.href = "/dashboard";
+          return;
+        }
+
+        // Directly use the avatar_url from the profiles table or user metadata without bucket transformation
+        const rawAvatar = currentProfile?.avatar_url || user.user_metadata?.avatar_url || null;
+
+        if (currentProfile) {
           setProfile({
-            ...profileResult.data,
-            email: profileResult.data.email || user.email || "",
+            ...currentProfile,
+            email: currentProfile.email || user.email || "",
             avatar_url: rawAvatar,
           });
         } else {
@@ -280,6 +289,7 @@ export default function SellHubPage() {
     };
   }, [supabase]);
 
+
   const filteredPlatforms = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -302,9 +312,10 @@ export default function SellHubPage() {
     window.location.href = "/login";
   };
 
-  const handleListAccountClick = () => {
-    window.location.href = "/sell";
+    const handleListAccountClick = () => {
+    window.location.href = "/dashboard/sell";
   };
+
 
   const navProfile = {
     username: profile?.username || "User",

@@ -28,6 +28,8 @@ export async function POST(request: Request) {
     const profile_link = formData.get("profile_link")?.toString() || "";
     const account_age = formData.get("account_age")?.toString() || "";
     const account_region = formData.get("account_region")?.toString() || "";
+    const followers = formData.get("followers")?.toString() || "";
+    const verificationCode = formData.get("verification_code")?.toString() || "";
     const description = formData.get("description")?.toString() || "";
     const price = formData.get("price")?.toString() || "";
     const loginFormatsRaw = formData.get("login_formats")?.toString();
@@ -111,6 +113,8 @@ export async function POST(request: Request) {
         account_age: account_age.trim(),
         account_region: account_region.trim(),
         login_formats,
+        followers: followers, 
+        verification_code: verificationCode,
         description: description.trim(),
         price: Number(price),
         currency: "NGN",
