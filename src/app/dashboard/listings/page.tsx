@@ -20,7 +20,6 @@ import {
   BottomNav,
 } from "@/components/navigation";
 
-
 type UserProfile = {
   id: string;
   username: string | null;
@@ -130,7 +129,6 @@ const STATUS_META: Record<
     dot: "#8b5cf6",
   },
 };
-
 
 const PLATFORM_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -336,7 +334,6 @@ function getPlatformLogoPath(platform: string) {
   return `/platforms/${normalized}.png`;
 }
 
-
 function formatPrice(price: number | string, currency: string | null) {
   const amount = Number(price);
 
@@ -500,12 +497,17 @@ function SellerUpgradeModal({
           className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-xl border border-[#e5e7eb] bg-white text-[#9ca3af] shadow-sm transition-all duration-200 hover:border-[#d1d5db] hover:bg-[#f8fafc] hover:text-[#111111] active:scale-95"
           aria-label="Close seller access dialog"
         >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
         </button>
 
         <div className="relative px-6 pb-7 pt-8 sm:px-8 sm:pb-8 sm:pt-9">
           <div className="mx-auto flex h-[68px] w-[68px] items-center justify-center rounded-[22px] border border-[#d7e1ef] bg-[#f1f5fb] text-[#0b1e5b] shadow-[0_8px_25px_rgba(11,30,91,0.08)]">
-            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
           </div>
 
           <div className="mt-5 text-center">
@@ -535,7 +537,10 @@ function SellerUpgradeModal({
           <div className="mt-6 rounded-2xl border border-[#e5e7eb] bg-[#f8fafc] p-3.5">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0b1e5b] shadow-sm ring-1 ring-[#e5e7eb]">
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
               </div>
 
               <div className="min-w-0 flex-1">
@@ -548,7 +553,10 @@ function SellerUpgradeModal({
               </div>
 
               <div className="flex items-center gap-1.5 rounded-full border border-[#d9f0e3] bg-[#f0fdf4] px-2.5 py-1">
-                <svg className="h-3 w-3 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <svg className="h-3 w-3 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
                 <span className="text-[9px] font-bold text-emerald-700">Active</span>
               </div>
             </div>
@@ -562,7 +570,9 @@ function SellerUpgradeModal({
             <div className="grid gap-2.5 sm:grid-cols-3">
               <div className="rounded-2xl border border-[#e5e7eb] bg-white p-3.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f1f5fb] text-[#0b1e5b]">
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/></svg>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                  </svg>
                 </div>
                 <p className="mt-2.5 text-[11px] font-bold text-[#111111]">Secure escrow</p>
                 <p className="mt-1 text-[9px] leading-relaxed text-[#9ca3af]">Trade through protected escrow.</p>
@@ -570,7 +580,9 @@ function SellerUpgradeModal({
 
               <div className="rounded-2xl border border-[#e5e7eb] bg-white p-3.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f1f5fb] text-[#0b1e5b]">
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
                 </div>
                 <p className="mt-2.5 text-[11px] font-bold text-[#111111]">List accounts</p>
                 <p className="mt-1 text-[9px] leading-relaxed text-[#9ca3af]">Create listings for buyers.</p>
@@ -578,7 +590,10 @@ function SellerUpgradeModal({
 
               <div className="rounded-2xl border border-[#e5e7eb] bg-white p-3.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#f1f5fb] text-[#0b1e5b]">
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
                 </div>
                 <p className="mt-2.5 text-[11px] font-bold text-[#111111]">Seller profile</p>
                 <p className="mt-1 text-[9px] leading-relaxed text-[#9ca3af]">Build buyer trust.</p>
@@ -594,7 +609,9 @@ function SellerUpgradeModal({
             >
               Start seller verification
               <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/10 transition-transform duration-200 group-hover:translate-x-0.5">
-                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
               </span>
             </button>
 
@@ -608,7 +625,9 @@ function SellerUpgradeModal({
           </div>
 
           <div className="mt-4 flex items-center justify-center gap-1.5 text-center">
-            <svg className="h-3 w-3 text-[#9ca3af]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/></svg>
+            <svg className="h-3 w-3 text-[#9ca3af]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            </svg>
             <span className="text-[9px] font-medium text-[#9ca3af]">
               Verification helps keep the AccMarket marketplace trusted.
             </span>
@@ -621,7 +640,6 @@ function SellerUpgradeModal({
   );
 }
 
-
 export default function MyListingsPage() {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
@@ -630,7 +648,6 @@ export default function MyListingsPage() {
   const [listings, setListings] = useState<ListingItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // Define navProfile and hasUnread for the header component props
   const navProfile = profile;
   const hasUnread = unreadCount > 0;
 
@@ -657,10 +674,7 @@ export default function MyListingsPage() {
 
   const [sellerModalOpen, setSellerModalOpen] = useState(false);
 
-  
-
-
-  const stopLongPress = useCallback(() => {
+    const stopLongPress = useCallback(() => {
     if (longPressTimer.current) {
       clearTimeout(longPressTimer.current);
       longPressTimer.current = null;
@@ -747,8 +761,7 @@ export default function MyListingsPage() {
 
         setNotice({
           type: "error",
-          message:
-            "We couldn't load your listings. Please try again.",
+          message: "We couldn't load your listings. Please try again.",
         });
       } finally {
         setLoading(false);
@@ -778,8 +791,7 @@ export default function MyListingsPage() {
 
       const matchesStatus =
         statusFilter === "all" ||
-        (statusFilter === "pending" &&
-          isReviewStatus(listing.status)) ||
+        (statusFilter === "pending" && isReviewStatus(listing.status)) ||
         (statusFilter !== "pending" &&
           listing.status.toLowerCase() === statusFilter);
 
@@ -816,9 +828,7 @@ export default function MyListingsPage() {
       approved: listings.filter(
         (item) => item.status.toLowerCase() === "approved"
       ).length,
-      pending: listings.filter((item) =>
-        isReviewStatus(item.status)
-      ).length,
+      pending: listings.filter((item) => isReviewStatus(item.status)).length,
       sold: listings.filter(
         (item) => item.status.toLowerCase() === "sold"
       ).length,
@@ -827,9 +837,7 @@ export default function MyListingsPage() {
 
   const allVisibleSelected =
     filteredListings.length > 0 &&
-    filteredListings.every((listing) =>
-      selectedIds.includes(listing.id)
-    );
+    filteredListings.every((listing) => selectedIds.includes(listing.id));
 
   const toggleSelection = (id: string) => {
     setSelectionMode(true);
@@ -876,9 +884,7 @@ export default function MyListingsPage() {
       setSelectionMode(true);
 
       setSelectedIds((previous) =>
-        previous.includes(listingId)
-          ? previous
-          : [...previous, listingId]
+        previous.includes(listingId) ? previous : [...previous, listingId]
       );
     }, 600);
   };
@@ -954,7 +960,7 @@ export default function MyListingsPage() {
     router.replace("/login");
   };
 
-    const handleListAccountClick = () => {
+  const handleListAccountClick = () => {
     const isSellerRole =
       profile?.role?.toLowerCase() === "seller" ||
       profile?.role?.toLowerCase() === "admin";
@@ -966,41 +972,33 @@ export default function MyListingsPage() {
     }
   };
 
-
   const resetFilters = () => {
     setSearchQuery("");
     setStatusFilter("all");
     setSortBy("newest");
   };
 
-  const displayName =
-    profile?.username ||
-    profile?.email?.split("@")[0] ||
-    "Seller";
-
   if (loading) {
     return (
       <div className="accmarket-grid min-h-screen bg-[#fdfdfc] text-[#111111]">
-
         <DesktopSidebar
-          profile={profile}
+          profile={navProfile}
+          hasUnread={hasUnread}
           onSignOut={handleSignOut}
+          onListAccountClick={handleListAccountClick}
         />
 
         <div className="lg:pl-[260px]">
           <DesktopHeader
-            profile={profile}
-            unreadCount={unreadCount}
+            profile={navProfile}
+            hasUnread={hasUnread}
+            sectionLabel="Listings"
+            pageTitle="My listing"
           />
 
-          <MobileHeader
-  profile={profile}
-  setMobileMenuOpen={setMobileMenuOpen}
-/>
-
+    <MobileHeader setMobileMenuOpen={setMobileMenuOpen} />
 
           <main className="mx-auto max-w-[1500px] px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
-  
             <div className="mb-8">
               <div className="mb-3 h-3 w-28 animate-pulse rounded bg-gray-200" />
               <div className="h-8 w-56 animate-pulse rounded-lg bg-gray-200" />
@@ -1021,24 +1019,22 @@ export default function MyListingsPage() {
         </div>
 
         <MobileMenuDrawer
-  isOpen={mobileMenuOpen}
-  setIsOpen={setMobileMenuOpen}
-  profile={profile}
-  hasUnread={unreadCount > 0}
-  onSignOut={handleSignOut}
-  onListAccountClick={handleListAccountClick}
-/>
+          isOpen={mobileMenuOpen}
+          setIsOpen={setMobileMenuOpen}
+          profile={profile}
+          hasUnread={hasUnread}
+          onSignOut={handleSignOut}
+          onListAccountClick={handleListAccountClick}
+        />
 
-
-        <BottomNav unreadCount={unreadCount} hasUnread={hasUnread} />
+        <BottomNav hasUnread={hasUnread} />
       </div>
     );
   }
 
   return (
-      <div className="accmarket-grid min-h-screen bg-[#fdfdfc] text-[#111111]">
-
-            <DesktopSidebar
+    <div className="accmarket-grid min-h-screen bg-[#fdfdfc] text-[#111111]">
+      <DesktopSidebar
         profile={navProfile}
         hasUnread={hasUnread}
         onSignOut={handleSignOut}
@@ -1053,11 +1049,7 @@ export default function MyListingsPage() {
           pageTitle="My listing"
         />
 
-        <MobileHeader
-          profile={profile}
-          setMobileMenuOpen={setMobileMenuOpen}
-        />
-
+        <MobileHeader setMobileMenuOpen={setMobileMenuOpen} />
 
         <main className="mx-auto max-w-[1500px] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-9">
           {/* Page heading */}
@@ -1107,10 +1099,7 @@ export default function MyListingsPage() {
 
           {notice && (
             <div className="mb-6">
-              <NoticeBanner
-                notice={notice}
-                onClose={() => setNotice(null)}
-              />
+              <NoticeBanner notice={notice} onClose={() => setNotice(null)} />
             </div>
           )}
 
@@ -1197,9 +1186,7 @@ export default function MyListingsPage() {
                         </div>
 
                         <div>
-                          <h3 className="text-sm font-bold">
-                            {item.title}
-                          </h3>
+                          <h3 className="text-sm font-bold">{item.title}</h3>
                           <p className="mt-1 text-sm leading-6 text-gray-500">
                             {item.description}
                           </p>
@@ -1212,86 +1199,93 @@ export default function MyListingsPage() {
             </section>
           ) : (
             <>
-         {/* Statistics */}
-<section
-  aria-label="Listing statistics"
-  className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4"
->
-  {[
-    {
-      label: "Total listings",
-      value: stats.total,
-      icon: "layers" as const,
-      isDark: true,
-      tint: "rgba(255, 255, 255, 0.1)",
-      color: "#ffffff",
-      helper: "All your listings",
-    },
-    {
-      label: "Approved",
-      value: stats.approved,
-      icon: "check-circle" as const,
-      isDark: false,
-      tint: "#f0fdf4",
-      color: "#15803d",
-      helper: "Approved for sale",
-    },
-    {
-      label: "Awaiting action",
-      value: stats.pending,
-      icon: "clock" as const,
-      isDark: false,
-      tint: "#fffbeb",
-      color: "#b45309",
-      helper: "Drafts and reviews",
-    },
-    {
-      label: "Sold",
-      value: stats.sold,
-      icon: "wallet" as const,
-      isDark: false,
-      tint: "#f0fdf4",
-      color: "#15803d",
-      helper: "Completed sales",
-    },
-  ].map((stat) => (
-    <div
-      key={stat.label}
-      className={`rounded-2xl border p-4 transition sm:p-5 ${
-        stat.isDark
-          ? "border-[#0b1e5b] bg-[#0b1e5b] text-white shadow-md"
-          : "border-gray-200 bg-white text-gray-900 hover:border-gray-300"
-      }`}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className={`text-xs font-medium sm:text-sm ${stat.isDark ? "text-blue-200" : "text-gray-500"}`}>
-            {stat.label}
-          </p>
+              {/* Statistics */}
+              <section
+                aria-label="Listing statistics"
+                className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4"
+              >
+                {[
+                  {
+                    label: "Total listings",
+                    value: stats.total,
+                    icon: "layers" as const,
+                    isDark: true,
+                    tint: "rgba(255, 255, 255, 0.1)",
+                    color: "#ffffff",
+                    helper: "All your listings",
+                  },
+                  {
+                    label: "Approved",
+                    value: stats.approved,
+                    icon: "check-circle" as const,
+                    isDark: false,
+                    tint: "#f0fdf4",
+                    color: "#15803d",
+                    helper: "Approved for sale",
+                  },
+                  {
+                    label: "Awaiting action",
+                    value: stats.pending,
+                    icon: "clock" as const,
+                    isDark: false,
+                    tint: "#fffbeb",
+                    color: "#b45309",
+                    helper: "Drafts and reviews",
+                  },
+                  {
+                    label: "Sold",
+                    value: stats.sold,
+                    icon: "wallet" as const,
+                    isDark: false,
+                    tint: "#f0fdf4",
+                    color: "#15803d",
+                    helper: "Completed sales",
+                  },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className={`rounded-2xl border p-4 transition sm:p-5 ${
+                      stat.isDark
+                        ? "border-[#0b1e5b] bg-[#0b1e5b] text-white shadow-md"
+                        : "border-gray-200 bg-white text-gray-900 hover:border-gray-300"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p
+                          className={`text-xs font-medium sm:text-sm ${
+                            stat.isDark ? "text-blue-200" : "text-gray-500"
+                          }`}
+                        >
+                          {stat.label}
+                        </p>
 
-          <p className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-            {stat.value}
-          </p>
-        </div>
+                        <p className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                          {stat.value}
+                        </p>
+                      </div>
 
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-          style={{
-            background: stat.tint,
-            color: stat.color,
-          }}
-        >
-          <Icon name={stat.icon} size={19} />
-        </div>
-      </div>
+                      <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                        style={{
+                          background: stat.tint,
+                          color: stat.color,
+                        }}
+                      >
+                        <Icon name={stat.icon} size={19} />
+                      </div>
+                    </div>
 
-      <p className={`mt-3 text-xs ${stat.isDark ? "text-blue-200/80" : "text-gray-400"}`}>
-        {stat.helper}
-      </p>
-    </div>
-  ))}
-</section>
-
+                    <p
+                      className={`mt-3 text-xs ${
+                        stat.isDark ? "text-blue-200/80" : "text-gray-400"
+                      }`}
+                    >
+                      {stat.helper}
+                    </p>
+                  </div>
+                ))}
+              </section>
 
               {/* Search and filters */}
               <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
@@ -1306,9 +1300,7 @@ export default function MyListingsPage() {
                     <input
                       type="search"
                       value={searchQuery}
-                      onChange={(event) =>
-                        setSearchQuery(event.target.value)
-                      }
+                      onChange={(event) => setSearchQuery(event.target.value)}
                       placeholder="Search username, platform, description..."
                       aria-label="Search listings"
                       className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pl-11 pr-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-300 focus:bg-white focus:ring-4 focus:ring-blue-50"
@@ -1324,24 +1316,24 @@ export default function MyListingsPage() {
                       />
 
                       <select
-  value={statusFilter}
-  onChange={(event) =>
-    setStatusFilter(event.target.value)
-  }
-  aria-label="Filter by status"
-  className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-white pl-9 pr-9 text-sm font-medium text-gray-700 outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-50 sm:w-48"
->
-  <option value="all">All statuses</option>
-  <option value="pending_verification">Pending verification</option>
-  <option value="under_review">Under review</option>
-  <option value="approved">Approved</option>
-  <option value="rejected">Rejected</option>
-  <option value="sold">Sold</option>
-  <option value="suspended">Suspended</option>
-  <option value="in-escrow">In escrow</option>
-</select>
-
-
+                        value={statusFilter}
+                        onChange={(event) =>
+                          setStatusFilter(event.target.value)
+                        }
+                        aria-label="Filter by status"
+                        className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-white pl-9 pr-9 text-sm font-medium text-gray-700 outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-50 sm:w-48"
+                      >
+                        <option value="all">All statuses</option>
+                        <option value="pending_verification">
+                          Pending verification
+                        </option>
+                        <option value="under_review">Under review</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="sold">Sold</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="in-escrow">In escrow</option>
+                      </select>
 
                       <Icon
                         name="chevron"
@@ -1350,7 +1342,7 @@ export default function MyListingsPage() {
                       />
                     </div>
 
-                    <div className="relative">
+      <div className="relative">
                       <Icon
                         name="sort"
                         size={16}
@@ -1359,9 +1351,7 @@ export default function MyListingsPage() {
 
                       <select
                         value={sortBy}
-                        onChange={(event) =>
-                          setSortBy(event.target.value)
-                        }
+                        onChange={(event) => setSortBy(event.target.value)}
                         aria-label="Sort listings"
                         className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-white pl-9 pr-9 text-sm font-medium text-gray-700 outline-none transition focus:border-blue-300 focus:ring-4 focus:ring-blue-50 sm:w-44"
                       >
@@ -1467,7 +1457,7 @@ export default function MyListingsPage() {
                 </div>
               )}
 
-                            {/* Listings */}
+              {/* Listings */}
               {filteredListings.length === 0 ? (
                 <section className="rounded-3xl border border-gray-200 bg-white px-5 py-16 text-center sm:px-10">
                   <div
@@ -1538,103 +1528,97 @@ export default function MyListingsPage() {
                       >
                         {/* Listing image */}
                         <div className="relative aspect-[16/9] overflow-hidden bg-gray-100">
-  {listing.preview_image_url ? (
-    <Image
-      src={listing.preview_image_url}
-      alt={`${getPlatformLabel(
-        listing.platform
-      )} account listing`}
-      fill
-      unoptimized
-      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-      className="object-cover transition duration-500 group-hover:scale-[1.03]"
-    />
-  ) : (
-    <div className="flex h-full w-full items-center justify-center">
-      <div
-        className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-xl font-bold shadow-sm"
-        style={{ color: BRAND.blue }}
-      >
-        {getInitials(
-          getPlatformLabel(listing.platform)
-        )}
-      </div>
-    </div>
-  )}
+                          {listing.preview_image_url ? (
+                            <Image
+                              src={listing.preview_image_url}
+                              alt={`${getPlatformLabel(
+                                listing.platform
+                              )} account listing`}
+                              fill
+                              unoptimized
+                              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                              className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center">
+                              <div
+                                className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-xl font-bold shadow-sm"
+                                style={{ color: BRAND.blue }}
+                              >
+                                {getInitials(getPlatformLabel(listing.platform))}
+                              </div>
+                            </div>
+                          )}
 
-  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
 
-  <div className="absolute left-4 top-4">
-    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/95 p-2 shadow-md backdrop-blur">
-      <Image
-        src={getPlatformLogoPath(listing.platform)}
-        alt={getPlatformLabel(listing.platform)}
-        width={20}
-        height={20}
-        className="h-5 w-5 object-contain"
-      />
-    </div>
-  </div>
+                          <div className="absolute left-4 top-4">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/25 bg-white/95 p-2 shadow-md backdrop-blur">
+                              <Image
+                                src={getPlatformLogoPath(listing.platform)}
+                                alt={getPlatformLabel(listing.platform)}
+                                width={20}
+                                height={20}
+                                className="h-5 w-5 object-contain"
+                              />
+                            </div>
+                          </div>
 
-  <div className="absolute right-4 top-4">
-    <span
-      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-sm"
-      style={{
-        background: status.background,
-        color: status.color,
-      }}
-    >
-      <span
-        className="h-1.5 w-1.5 rounded-full"
-        style={{ background: status.dot }}
-      />
-      {status.label}
-    </span>
-  </div>
+                          <div className="absolute right-4 top-4">
+                            <span
+                              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-sm"
+                              style={{
+                                background: status.background,
+                                color: status.color,
+                              }}
+                            >
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ background: status.dot }}
+                              />
+                              {status.label}
+                            </span>
+                          </div>
 
-  {selectionMode && (
-    <button
-      type="button"
-      aria-label={
-        selected
-          ? "Deselect listing"
-          : "Select listing"
-      }
-      aria-pressed={selected}
-      onClick={() => toggleSelection(listing.id)}
-      className={`absolute bottom-4 left-4 flex h-7 w-7 items-center justify-center rounded-lg border shadow-sm transition ${
-        selected
-          ? "border-blue-700 bg-blue-700 text-white"
-          : "border-gray-300 bg-white text-transparent hover:border-blue-400"
-      }`}
-    >
-      <Icon name="check" size={17} />
-    </button>
-  )}
+                          {selectionMode && (
+                            <button
+                              type="button"
+                              aria-label={
+                                selected ? "Deselect listing" : "Select listing"
+                              }
+                              aria-pressed={selected}
+                              onClick={() => toggleSelection(listing.id)}
+                              className={`absolute bottom-4 left-4 flex h-7 w-7 items-center justify-center rounded-lg border shadow-sm transition ${
+                                selected
+                                  ? "border-blue-700 bg-blue-700 text-white"
+                                  : "border-gray-300 bg-white text-transparent hover:border-blue-400"
+                              }`}
+                            >
+                              <Icon name="check" size={17} />
+                            </button>
+                          )}
 
-  {!selectionMode && (
-    <button
-      type="button"
-      aria-label={`Select ${
-        listing.account_username || "listing"
-      }`}
-      title="Select listing"
-      onClick={() => toggleSelection(listing.id)}
-      className="absolute bottom-4 left-4 flex h-8 w-8 items-center justify-center rounded-lg border border-white/60 bg-white/90 text-gray-700 opacity-100 shadow-sm transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100"
-    >
-      <Icon name="select" size={17} />
-    </button>
-  )}
-</div>
-
+                          {!selectionMode && (
+                            <button
+                              type="button"
+                              aria-label={`Select ${
+                                listing.account_username || "listing"
+                              }`}
+                              title="Select listing"
+                              onClick={() => toggleSelection(listing.id)}
+                              className="absolute bottom-4 left-4 flex h-8 w-8 items-center justify-center rounded-lg border border-white/60 bg-white/90 text-gray-700 opacity-100 shadow-sm transition hover:bg-white sm:opacity-0 sm:group-hover:opacity-100"
+                            >
+                              <Icon name="select" size={17} />
+                            </button>
+                          )}
+                        </div>
 
                         {/* Listing details */}
                         <div className="p-5">
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0 flex-1">
                               <h2 className="truncate text-base font-bold text-gray-900">
-                                {listing.account_username ||
-                                  "Untitled account"}
+                                {listing.account_username || "Untitled account"}
                               </h2>
 
                               <p className="mt-1 text-xs text-gray-500">
@@ -1644,10 +1628,7 @@ export default function MyListingsPage() {
 
                             <div className="shrink-0 text-right">
                               <p className="text-base font-bold tracking-tight text-gray-900">
-                                {formatPrice(
-                                  listing.price,
-                                  listing.currency
-                                )}
+                                {formatPrice(listing.price, listing.currency)}
                               </p>
                               <p className="mt-1 text-[11px] text-gray-400">
                                 Asking price
@@ -1693,9 +1674,7 @@ export default function MyListingsPage() {
 
                             <button
                               type="button"
-                              onClick={() =>
-                                openDeleteModal([listing.id])
-                              }
+                              onClick={() => openDeleteModal([listing.id])}
                               aria-label={`Delete ${
                                 listing.account_username || "listing"
                               }`}
@@ -1752,105 +1731,95 @@ export default function MyListingsPage() {
         </main>
       </div>
 
-<MobileMenuDrawer
-  isOpen={mobileMenuOpen}
-  setIsOpen={setMobileMenuOpen}
-  profile={profile}
-  hasUnread={unreadCount > 0}
-  onSignOut={handleSignOut}
-  onListAccountClick={handleListAccountClick}
-/>
+  <MobileMenuDrawer
+        isOpen={mobileMenuOpen}
+        setIsOpen={setMobileMenuOpen}
+        profile={profile}
+        hasUnread={hasUnread}
+        onSignOut={handleSignOut}
+        onListAccountClick={handleListAccountClick}
+      />
 
-
-      <BottomNav unreadCount={unreadCount} hasUnread={hasUnread} />
-
+      <BottomNav hasUnread={hasUnread} />
 
       {/* Branded delete confirmation modal */}
       {deleteModalOpen && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-gray-950/50 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
-            if (
-              event.target === event.currentTarget &&
-              !deleting
-            ) {
+            if (event.target === event.currentTarget && !deleting) {
               setDeleteModalOpen(false);
               setDeleteIds([]);
             }
           }}
         >
           <section
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="delete-listings-title"
-  className="my-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gray-100 bg-white p-7 shadow-2xl transition-all sm:p-8"
->
-  <div className="text-center">
-    {/* Centered Minimal Trash Icon Header */}
-    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600 ring-8 ring-red-50/50">
-      <Icon name="trash" size={24} />
-    </div>
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-listings-title"
+            className="my-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gray-100 bg-white p-7 shadow-2xl transition-all sm:p-8"
+          >
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600 ring-8 ring-red-50/50">
+                <Icon name="trash" size={24} />
+              </div>
 
-    {/* Title */}
-    <h2
-      id="delete-listings-title"
-      className="mt-5 text-xl font-bold tracking-tight text-gray-900"
-    >
-      Delete{" "}
-      {deleteIds.length === 1
-        ? "this listing"
-        : `${deleteIds.length} listings`}
-      ?
-    </h2>
+              <h2
+                id="delete-listings-title"
+                className="mt-5 text-xl font-bold tracking-tight text-gray-900"
+              >
+                Delete{" "}
+                {deleteIds.length === 1
+                  ? "this listing"
+                  : `${deleteIds.length} listings`}
+                ?
+              </h2>
 
-    {/* Description */}
-    <p className="mt-2 text-sm leading-relaxed text-gray-500">
-      You are about to permanently remove{" "}
-      {deleteIds.length === 1
-        ? "this listing"
-        : `these ${deleteIds.length} listings`}{" "}
-      from your inventory. This action cannot be undone.
-    </p>
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                You are about to permanently remove{" "}
+                {deleteIds.length === 1
+                  ? "this listing"
+                  : `these ${deleteIds.length} listings`}{" "}
+                from your inventory. This action cannot be undone.
+              </p>
 
-    {/* Actions */}
-    <div className="mt-7 flex flex-col gap-2.5">
-      <button
-        type="button"
-        disabled={deleting}
-        onClick={() => void handleDelete()}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-red-600 px-5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {deleting ? (
-          <>
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-            <span>Deleting...</span>
-          </>
-        ) : (
-          <>
-            <Icon name="trash" size={17} />
-            <span>Yes, delete permanently</span>
-          </>
-        )}
-      </button>
+              <div className="mt-7 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => void handleDelete()}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-red-600 px-5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {deleting ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      <span>Deleting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Icon name="trash" size={17} />
+                      <span>Yes, delete permanently</span>
+                    </>
+                  )}
+                </button>
 
-      <button
-        type="button"
-        disabled={deleting}
-        onClick={() => {
-          setDeleteModalOpen(false);
-          setDeleteIds([]);
-        }}
-        className="inline-flex h-12 w-full items-center justify-center rounded-2xl border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 active:scale-[0.98] disabled:opacity-50"
-      >
-        Cancel
-      </button>
-    </div>
-  </div>
-</section>
-
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={() => {
+                    setDeleteModalOpen(false);
+                    setDeleteIds([]);
+                  }}
+                  className="inline-flex h-12 w-full items-center justify-center rounded-2xl border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 active:scale-[0.98] disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       )}
-   
+
       {/* Seller Upgrade Modal */}
       {sellerModalOpen && (
         <SellerUpgradeModal
@@ -1858,12 +1827,10 @@ export default function MyListingsPage() {
           onClose={() => setSellerModalOpen(false)}
           onStartVerification={() => {
             setSellerModalOpen(false);
-            router.push("dashboard/settings/upgrade-to-seller");
+            router.push("/dashboard/settings/upgrade-to-seller");
           }}
         />
       )}
     </div>
   );
 }
-
-             

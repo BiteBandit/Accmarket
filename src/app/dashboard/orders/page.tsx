@@ -869,8 +869,7 @@ export default function OrdersPage() {
         onListAccountClick={handleListAccountClick}
       />
 
-      <MobileHeader profile={profile} setMobileMenuOpen={setMobileMenuOpen} />
-
+      <MobileHeader setMobileMenuOpen={setMobileMenuOpen} />
       <MobileMenuDrawer
         isOpen={mobileMenuOpen}
         setIsOpen={setMobileMenuOpen}
@@ -880,7 +879,7 @@ export default function OrdersPage() {
         onListAccountClick={handleListAccountClick}
       />
 
-      <BottomNav unreadCount={unreadCount} hasUnread={hasUnread} />
+      <BottomNav  hasUnread={hasUnread} />
 
     </>
   );
