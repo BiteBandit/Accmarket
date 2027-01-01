@@ -12,6 +12,7 @@
     "@heroicons/react": "^2.2.0",
     "@next/swc-wasm-nodejs": "16.3.0",
     "@next/swc-wasm-web": "16.3.0",
+    "@sentry/nextjs": "^11.30.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.2",
     "@upstash/ratelimit": "^2.2.4",
